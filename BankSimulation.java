@@ -10,13 +10,12 @@ class BankSimulation extends Simulation {
   /**
    * The availability of counters in the bank.
    */
-  public boolean[] available;
 
   /**
    * The list of customer arrival events to populate
    * the simulation with.
    */
-  public Event[] initEvents;
+  private Event[] initEvents;
 
   /**
    * Constructor for a bank simulation.
@@ -30,17 +29,14 @@ class BankSimulation extends Simulation {
   public BankSimulation(Scanner sc) {
     initEvents = new Event[sc.nextInt()];
     int numOfCounters = sc.nextInt();
-
-    available = new boolean[numOfCounters];
-    for (int i = 0; i < numOfCounters; i++) {
-      available[i] = true;
-    }
+    Bank bank = new Bank(numOfCounters);
 
     int id = 0;
     while (sc.hasNextDouble()) {
       double arrivalTime = sc.nextDouble();
       double serviceTime = sc.nextDouble();
-      initEvents[id] = new BankEvent(BankEvent.ARRIVAL, arrivalTime, id, serviceTime, available);
+      Customer customer = new Customer(id, serviceTime);
+      initEvents[id] = new ArrivalEvent(bank, customer, arrivalTime);
       id += 1;
     }
   }
